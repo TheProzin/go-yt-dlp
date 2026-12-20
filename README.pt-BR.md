@@ -1,5 +1,9 @@
 # go-yt-dlp
 
+<p align="center">
+  <img src="assets/icon.png" width="180" alt="go-yt-dlp">
+</p>
+
 Gerenciador desktop (Fyne) para o `yt-dlp`.
 
 **Idiomas:** [English](README.md) · Português (Brasil) (este arquivo)
