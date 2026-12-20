@@ -13,7 +13,7 @@ import (
 	"strings"
 	"sync"
 
-	"yt-dlp-go/internal/i18n"
+	"go-yt-dlp/internal/i18n"
 )
 
 var percentRe = regexp.MustCompile(`\[download\]\s+([0-9]+(?:\.[0-9]+)?)%`)

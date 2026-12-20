@@ -1,4 +1,4 @@
-# yt-dlp-go
+# go-yt-dlp
 
 Gerenciador desktop (Fyne) para o `yt-dlp`.
 
@@ -14,7 +14,7 @@ apenas para baixar conteudos:
 - cujo download seja **expressamente autorizado** pelo autor ou pela plataforma;
 - ou para os quais **voce detenha os direitos**.
 
-O autor do yt-dlp-go **nao incentiva nem apoia** a violacao de direitos autorais
+O autor do go-yt-dlp **nao incentiva nem apoia** a violacao de direitos autorais
 ou dos termos de servico de terceiros. Voce e o **unico responsavel** pelo uso
 da ferramenta e pelo conteudo que baixar. O software e fornecido **"como esta"**,
 sem garantias de qualquer natureza, e o autor nao se responsabiliza por qualquer
@@ -51,19 +51,19 @@ uso indevido, perda de dados ou consequencia legal decorrente do uso.
 
 ### Ubuntu / Debian (.deb)
 
-Baixe o `yt-dlp-go_1.1.0_amd64.deb` e instale com duplo clique ou:
+Baixe o `go-yt-dlp_1.1.0_amd64.deb` e instale com duplo clique ou:
 
 ```bash
-sudo apt install ./yt-dlp-go_1.1.0_amd64.deb
+sudo apt install ./go-yt-dlp_1.1.0_amd64.deb
 ```
 
-Tambem funciona com `sudo dpkg -i yt-dlp-go_1.1.0_amd64.deb`.
-Depois e so abrir **yt-dlp-go** no menu.
+Tambem funciona com `sudo dpkg -i go-yt-dlp_1.1.0_amd64.deb`.
+Depois e so abrir **go-yt-dlp** no menu.
 
 Para remover:
 
 ```bash
-sudo apt remove yt-dlp-go
+sudo apt remove go-yt-dlp
 ```
 
 ### Qualquer distro Linux (AppImage)
@@ -71,8 +71,8 @@ sudo apt remove yt-dlp-go
 O AppImage e um arquivo unico, sem instalacao:
 
 ```bash
-chmod +x yt-dlp-go-1.1.0-amd64.AppImage
-./yt-dlp-go-1.1.0-amd64.AppImage
+chmod +x go-yt-dlp-1.1.0-amd64.AppImage
+./go-yt-dlp-1.1.0-amd64.AppImage
 ```
 
 > Em distros sem FUSE 2, rode com `--appimage-extract-and-run`.
@@ -82,7 +82,7 @@ chmod +x yt-dlp-go-1.1.0-amd64.AppImage
 
 ```bash
 go run .                 # roda direto
-go build -o yt-dlp-go .  # gera o binario
+go build -o go-yt-dlp .  # gera o binario
 ```
 
 ### Gerar os pacotes (.deb + AppImage)
@@ -90,8 +90,8 @@ go build -o yt-dlp-go .  # gera o binario
 ```bash
 ./package.sh             # requer dpkg-deb e baixa o appimagetool na 1a vez
 # saida em dist/:
-#   yt-dlp-go_1.1.0_amd64.deb
-#   yt-dlp-go-1.1.0-amd64.AppImage
+#   go-yt-dlp_1.1.0_amd64.deb
+#   go-yt-dlp-1.1.0-amd64.AppImage
 ```
 
 ## Onde salvar os arquivos
@@ -111,10 +111,10 @@ Os nomes das subpastas podem ser alterados em **Configuracoes**.
 
 ## Persistencia
 
-- `~/.config/yt-dlp-go/settings.json` - preferencias (incluindo idioma).
-- `~/.config/yt-dlp-go/history.json` - historico (permissao 0600).
-- `~/.config/yt-dlp-go/.lock` - trava de instancia unica.
-- `~/.config/yt-dlp-go/download-archive.txt` - arquivo de downloads (se ativado).
+- `~/.config/go-yt-dlp/settings.json` - preferencias (incluindo idioma).
+- `~/.config/go-yt-dlp/history.json` - historico (permissao 0600).
+- `~/.config/go-yt-dlp/.lock` - trava de instancia unica.
+- `~/.config/go-yt-dlp/download-archive.txt` - arquivo de downloads (se ativado).
 
 ## Observacoes
 

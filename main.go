@@ -20,11 +20,11 @@ import (
 	"fyne.io/fyne/v2/lang"
 	"fyne.io/fyne/v2/widget"
 
-	"yt-dlp-go/internal/deps"
-	"yt-dlp-go/internal/downloader"
-	"yt-dlp-go/internal/history"
-	"yt-dlp-go/internal/i18n"
-	"yt-dlp-go/internal/settings"
+	"go-yt-dlp/internal/deps"
+	"go-yt-dlp/internal/downloader"
+	"go-yt-dlp/internal/history"
+	"go-yt-dlp/internal/i18n"
+	"go-yt-dlp/internal/settings"
 )
 
 //go:embed assets/icon.png
@@ -200,7 +200,7 @@ func main() {
 	configureFyneLocale()
 	registerTranslations()
 
-	a := app.NewWithID("br.com.yt-dlp-go")
+	a := app.NewWithID("br.com.go-yt-dlp")
 	a.SetIcon(fyne.NewStaticResource("icon.png", iconPNG))
 
 	u := &appUI{
@@ -210,7 +210,7 @@ func main() {
 	}
 	u.store, u.storeErr = history.Open()
 
-	u.win = a.NewWindow(i18n.T("yt-dlp-go - yt-dlp manager"))
+	u.win = a.NewWindow(i18n.T("go-yt-dlp - yt-dlp manager"))
 	u.win.Resize(fyne.NewSize(cfg.WindowWidth, cfg.WindowHeight))
 	u.build()
 
@@ -736,7 +736,7 @@ func (u *appUI) startDownload() {
 		SubtitleDir:         settings.ResolveDir(videoDir, u.cfg.SubtitleDir),
 		ThumbnailDir:        settings.ResolveDir(videoDir, u.cfg.ThumbnailDir),
 		MetadataDir:         settings.ResolveDir(videoDir, u.cfg.MetadataDir),
-		TempDir:             filepath.Join(os.TempDir(), "yt-dlp-go"),
+		TempDir:             filepath.Join(os.TempDir(), "go-yt-dlp"),
 		Format:              format,
 		MergeOutput:         merge,
 		ExtraArgs:           extra,
@@ -852,14 +852,14 @@ func (u *appUI) startDownload() {
 			case "ok":
 				u.status.SetText(i18n.T("Finished."))
 				u.log.Add(i18n.T("END."))
-				u.notify("yt-dlp-go", i18n.T("Downloads finished."))
+				u.notify("go-yt-dlp", i18n.T("Downloads finished."))
 			case "canceled":
 				u.status.SetText(i18n.T("Cancelled."))
 				u.log.Add(i18n.T("CANCELLED."))
 			default:
 				u.status.SetText(fmt.Sprintf(i18n.T("Finished with error: %s"), errMsg))
 				u.log.Add(fmt.Sprintf(i18n.T("ERROR: %s"), errMsg))
-				u.notify("yt-dlp-go", fmt.Sprintf(i18n.T("Download failed: %s"), errMsg))
+				u.notify("go-yt-dlp", fmt.Sprintf(i18n.T("Download failed: %s"), errMsg))
 			}
 			u.log.Flush()
 		})

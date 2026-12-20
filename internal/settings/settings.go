@@ -26,11 +26,14 @@ func ConfigDir() (string, error) {
 	if err != nil {
 		return "", err
 	}
-	dir := filepath.Join(base, "yt-dlp-go")
-	old := filepath.Join(base, "YtDlpGo") // legacy config dir (migrated automatically)
+	dir := filepath.Join(base, "go-yt-dlp")
 	if _, err := os.Stat(dir); os.IsNotExist(err) {
-		if _, oldErr := os.Stat(old); oldErr == nil {
-			_ = os.Rename(old, dir)
+		for _, legacy := range []string{"yt-dlp-go", "YtDlpGo"} {
+			old := filepath.Join(base, legacy)
+			if _, oldErr := os.Stat(old); oldErr == nil {
+				_ = os.Rename(old, dir)
+				break
+			}
 		}
 	}
 	if err := os.MkdirAll(dir, 0o755); err != nil {

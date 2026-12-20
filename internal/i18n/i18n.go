@@ -65,7 +65,7 @@ var ptBR = map[string]string{
 	"video":               "vídeo",
 
 	// Window
-	"yt-dlp-go - yt-dlp manager": "yt-dlp-go - Gerenciador yt-dlp",
+	"go-yt-dlp - yt-dlp manager": "go-yt-dlp - Gerenciador yt-dlp",
 
 	// Download tab
 	"URLs (one per line)":                      "URLs (uma por linha)",
@@ -188,6 +188,6 @@ var ptBR = map[string]string{
 	"could not create folder %s: %w":                "não foi possível criar a pasta %s: %w",
 	"a download is already running":                 "já existe um download em andamento",
 	"invalid json: %w":                              "json inválido: %w",
-	"another yt-dlp-go instance is already running": "outra instância do yt-dlp-go já está aberta",
+	"another go-yt-dlp instance is already running": "outra instância do go-yt-dlp já está aberta",
 	"%d of %d downloads failed: %w":                 "%d de %d downloads falharam: %w",
 }

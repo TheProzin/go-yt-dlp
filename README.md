@@ -1,4 +1,4 @@
-# yt-dlp-go
+# go-yt-dlp
 
 Desktop manager (Fyne) for `yt-dlp`.
 
@@ -14,7 +14,7 @@ to download content that is:
 - **expressly authorized** by the author or the platform;
 - or that **you own the rights to**.
 
-The author of yt-dlp-go **does not encourage or support** copyright infringement
+The author of go-yt-dlp **does not encourage or support** copyright infringement
 or violations of third-party terms of service. You are **solely responsible**
 for using the tool and for the content you download. The software is provided
 **"as is"**, without warranties of any kind, and the author is not liable for
@@ -52,19 +52,19 @@ any misuse, data loss, or legal consequences arising from its use.
 
 ### Ubuntu / Debian (.deb)
 
-Download `yt-dlp-go_1.1.0_amd64.deb` and install with a double click or:
+Download `go-yt-dlp_1.1.0_amd64.deb` and install with a double click or:
 
 ```bash
-sudo apt install ./yt-dlp-go_1.1.0_amd64.deb
+sudo apt install ./go-yt-dlp_1.1.0_amd64.deb
 ```
 
-Or with `sudo dpkg -i yt-dlp-go_1.1.0_amd64.deb`.
-Then open **yt-dlp-go** from the menu.
+Or with `sudo dpkg -i go-yt-dlp_1.1.0_amd64.deb`.
+Then open **go-yt-dlp** from the menu.
 
 Remove with:
 
 ```bash
-sudo apt remove yt-dlp-go
+sudo apt remove go-yt-dlp
 ```
 
 ### Any Linux distro (AppImage)
@@ -72,8 +72,8 @@ sudo apt remove yt-dlp-go
 The AppImage is a single file, no installation needed:
 
 ```bash
-chmod +x yt-dlp-go-1.1.0-amd64.AppImage
-./yt-dlp-go-1.1.0-amd64.AppImage
+chmod +x go-yt-dlp-1.1.0-amd64.AppImage
+./go-yt-dlp-1.1.0-amd64.AppImage
 ```
 
 > On distros without FUSE 2, run with `--appimage-extract-and-run`.
@@ -83,7 +83,7 @@ chmod +x yt-dlp-go-1.1.0-amd64.AppImage
 
 ```bash
 go run .                 # run directly
-go build -o yt-dlp-go .  # build the binary
+go build -o go-yt-dlp .  # build the binary
 ```
 
 ### Build the packages (.deb + AppImage)
@@ -91,8 +91,8 @@ go build -o yt-dlp-go .  # build the binary
 ```bash
 ./package.sh             # requires dpkg-deb and downloads appimagetool on first run
 # output in dist/:
-#   yt-dlp-go_1.1.0_amd64.deb
-#   yt-dlp-go-1.1.0-amd64.AppImage
+#   go-yt-dlp_1.1.0_amd64.deb
+#   go-yt-dlp-1.1.0-amd64.AppImage
 ```
 
 ## Where files are saved
@@ -112,10 +112,10 @@ You can change the subfolder names in **Settings**.
 
 ## Persistence
 
-- `~/.config/yt-dlp-go/settings.json` - preferences (including language).
-- `~/.config/yt-dlp-go/history.json` - history (permission 0600).
-- `~/.config/yt-dlp-go/.lock` - single-instance lock.
-- `~/.config/yt-dlp-go/download-archive.txt` - download archive (if enabled).
+- `~/.config/go-yt-dlp/settings.json` - preferences (including language).
+- `~/.config/go-yt-dlp/history.json` - history (permission 0600).
+- `~/.config/go-yt-dlp/.lock` - single-instance lock.
+- `~/.config/go-yt-dlp/download-archive.txt` - download archive (if enabled).
 
 ## Notes
 

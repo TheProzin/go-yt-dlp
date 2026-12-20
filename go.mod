@@ -1,4 +1,4 @@
-module yt-dlp-go
+module go-yt-dlp
 
 go 1.27.3
 

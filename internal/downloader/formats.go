@@ -7,7 +7,7 @@ import (
 	"os/exec"
 	"strings"
 
-	"yt-dlp-go/internal/i18n"
+	"go-yt-dlp/internal/i18n"
 )
 
 type Format struct {

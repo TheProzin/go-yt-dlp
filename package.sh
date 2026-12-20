@@ -2,9 +2,9 @@
 # Gera pacotes distribuiveis para Linux: .deb e .AppImage
 set -euo pipefail
 
-APP_NAME="yt-dlp-go"
-BIN_NAME="yt-dlp-go"
-APP_ID="br.com.yt-dlp-go"
+APP_NAME="go-yt-dlp"
+BIN_NAME="go-yt-dlp"
+APP_ID="br.com.go-yt-dlp"
 VERSION="${VERSION:-1.1.0}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DIST="$ROOT/dist"
@@ -75,7 +75,7 @@ Section: video
 Priority: optional
 Architecture: $ARCH_DEB
 Installed-Size: $size
-Maintainer: yt-dlp-go <noreply@localhost>
+Maintainer: go-yt-dlp <noreply@localhost>
 Depends: $deps
 Recommends: yt-dlp, ffmpeg
 Description: Gerenciador desktop para o yt-dlp
@@ -150,7 +150,7 @@ exec "\$HERE/usr/bin/$BIN_NAME" "\$@"
 EOF
 	chmod +x "$appdir/AppRun"
 
-	local tool="$HOME/.cache/yt-dlp-go/appimagetool-x86_64.AppImage"
+	local tool="$HOME/.cache/go-yt-dlp/appimagetool-x86_64.AppImage"
 	if [ ! -x "$tool" ]; then
 		mkdir -p "$(dirname "$tool")"
 		echo "Baixando appimagetool..."

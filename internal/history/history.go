@@ -9,8 +9,8 @@ import (
 	"syscall"
 	"time"
 
-	"yt-dlp-go/internal/i18n"
-	"yt-dlp-go/internal/settings"
+	"go-yt-dlp/internal/i18n"
+	"go-yt-dlp/internal/settings"
 )
 
 const schemaVersion = 1
@@ -51,7 +51,7 @@ func Open() (*Store, error) {
 	}
 	if err := syscall.Flock(int(lf.Fd()), syscall.LOCK_EX|syscall.LOCK_NB); err != nil {
 		lf.Close()
-		return nil, errors.New(i18n.T("another yt-dlp-go instance is already running"))
+		return nil, errors.New(i18n.T("another go-yt-dlp instance is already running"))
 	}
 	s := &Store{path: filepath.Join(dir, "history.json"), lock: lf}
 	s.load()

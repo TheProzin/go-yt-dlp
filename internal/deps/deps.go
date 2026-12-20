@@ -8,8 +8,8 @@ import (
 	"strings"
 	"syscall"
 
-	"yt-dlp-go/internal/downloader"
-	"yt-dlp-go/internal/i18n"
+	"go-yt-dlp/internal/downloader"
+	"go-yt-dlp/internal/i18n"
 )
 
 type Status struct {
@@ -115,7 +115,7 @@ func Check(ytdlpPath, videoDir string) []Status {
 				free := float64(st.Bavail) * float64(st.Bsize) / (1024 * 1024 * 1024)
 				out = append(out, Status{Name: i18n.T("Free space"), OK: free > 1, Version: fmt.Sprintf("%.1f GB", free), Detail: videoDir})
 			}
-			test := filepath.Join(videoDir, ".yt-dlp-go-write-test")
+			test := filepath.Join(videoDir, ".go-yt-dlp-write-test")
 			if err := os.WriteFile(test, []byte("ok"), 0o644); err != nil {
 				out = append(out, Status{Name: i18n.T("Folder permission"), OK: false, Detail: err.Error()})
 			} else {
