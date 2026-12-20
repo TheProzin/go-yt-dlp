@@ -1,4 +1,5 @@
 /go-yt-dlp
+/bin
 /dist
 *.test
 *.out

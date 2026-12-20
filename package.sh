@@ -163,8 +163,22 @@ EOF
 	echo "AppImage: $DIST/${BIN_NAME}-${VERSION}-${ARCH_GO}.AppImage"
 }
 
-build_deb
-build_appimage
+case "${1:-all}" in
+	deb)
+		build_deb
+		;;
+	appimage)
+		build_appimage
+		;;
+	all | "")
+		build_deb
+		build_appimage
+		;;
+	*)
+		echo "uso: $0 [deb|appimage|all]" >&2
+		exit 2
+		;;
+esac
 
 rm -rf "$DIST/.deb-root" "$DIST/$APP_NAME.AppDir" "$DIST/$BIN_NAME"
 

@@ -82,18 +82,27 @@ chmod +x go-yt-dlp-1.1.0-amd64.AppImage
 ### Development
 
 ```bash
-go run .                 # run directly
-go build -o go-yt-dlp .  # build the binary
+make build               # build bin/go-yt-dlp
+make run                 # build and run
+make tidy                # go mod tidy
+make vet                 # go vet ./...
+make test                # go test ./...
+make clean               # remove bin/ and dist/
 ```
 
 ### Build the packages (.deb + AppImage)
 
 ```bash
-./package.sh             # requires dpkg-deb and downloads appimagetool on first run
+make package             # .deb + AppImage (requires dpkg-deb; downloads appimagetool on first run)
+make deb                 # only the .deb
+make appimage            # only the AppImage
 # output in dist/:
 #   go-yt-dlp_1.1.0_amd64.deb
 #   go-yt-dlp-1.1.0-amd64.AppImage
 ```
+
+The `VERSION` variable can be overridden, e.g. `make package VERSION=1.2.0`.
+You can also call `./package.sh [deb|appimage|all]` directly.
 
 ## Where files are saved
 
