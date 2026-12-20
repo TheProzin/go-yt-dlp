@@ -124,7 +124,7 @@ build_appimage() {
 		"$appdir/usr/share/icons/hicolor/512x512/apps"
 
 	install -m 755 "$DIST/$BIN_NAME" "$appdir/usr/bin/$BIN_NAME"
-	install -m 644 "$ROOT/assets/icon.png" "$appdir/usr/share/icons/hicolor/512x512/apps/$APP_ID.png"
+	install -m 644 "$ROOT/assets/icon.png" "$appdir/usr/share/icons/hicolor/512x512/apps/$BIN_NAME.png"
 	install -m 644 "$ROOT/assets/icon.png" "$appdir/$BIN_NAME.png"
 	ln -sf "$BIN_NAME.png" "$appdir/.DirIcon"
 
